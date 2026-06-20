@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiko Villas Bavaro — Fractional Ownership</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #faf8f5;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            line-height: 1.15;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .subhead {
+            font-size: 1.25rem;
+            color: #4a4a4a;
+            max-width: 700px;
+        }
+        .text-gold {
+            color: #b8860b;
+        }
+        .btn {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #333;
+        }
+        .btn-gold {
+            background: #b8860b;
+        }
+        .btn-gold:hover {
+            background: #9a7209;
+        }
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1eee9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #e0dad2;
+            color: #1a1a1a;
+            transition: all 0.2s;
+        }
+        .lang-toggle:hover {
+            background: #e8e3dc;
+        }
+        .lang-toggle .sep {
+            color: #b8860b;
+            font-weight: 400;
+        }
+        .lang-toggle .active-lang {
+            color: #b8860b;
+        }
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid #e8e3dc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .logo-block {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            padding-right: 16px;
+            border-right: 2px solid #b8860b;
+        }
+        .logo-img {
+            max-height: 55px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .logo-main {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+        .logo-main span {
+            color: #b8860b;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            margin-left: 24px;
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav a:hover {
+            color: #b8860b;
+        }
+        .hero {
+            padding: 50px 0 40px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero h1 {
+            margin-bottom: 16px;
+        }
+        .hero .subhead {
+            margin-bottom: 28px;
+        }
+        .proximity-badge {
+            display: inline-block;
+            background: #e8e3dc;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            background: #1a1a1a;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .proximity-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 32px;
+            background: #f1eee9;
+            padding: 24px 28px;
+            border-radius: 16px;
+            margin: 30px 0 0;
+        }
+        .proximity-stats .stat {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0dad2;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+        .proximity-stats .stat:last-child,
+        .proximity-stats .stat:nth-last-child(2) {
+            border-bottom: none;
+        }
+        .proximity-stats .label {
+            font-weight: 500;
+        }
+        .proximity-stats .value {
+            font-weight: 600;
+            color: #b8860b;
+        }
+        .section {
+            padding: 60px 0;
+            border-top: 1px solid #e8e3dc;
+        }
+        .section:first-of-type {
+            border-top: none;
+        }
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #b8860b;
+            margin-bottom: 6px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px 48px;
+            margin-top: 24px;
+        }
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        .feature-item p {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+        }
+        .feature-item .highlight {
+            color: #b8860b;
+            font-weight: 600;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e8e3dc;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .table-tier {
+            font-weight: 700;
+        }
+        .tier-bronze .table-tier {
+            color: #cd7f32;
+        }
+        .tier-silver .table-tier {
+            color: #8a8a8a;
+        }
+        .tier-gold .table-tier {
+            color: #b8860b;
+        }
+        .cta-box {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 48px 56px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .cta-box h2 {
+            color: #fff;
+        }
+        .cta-box p {
+            color: #ccc;
+            max-width: 600px;
+            margin: 8px auto 24px;
+        }
+        .cta-box .btn {
+            background: #b8860b;
+        }
+        .cta-box .btn:hover {
+            background: #9a7209;
+        }
+        .footer {
+            padding: 32px 0;
+            border-top: 1px solid #e8e3dc;
+            font-size: 0.85rem;
+            color: #6b6b6b;
+            text-align: center;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 15, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-wrapper {
+            transform: scale(1);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: -44px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 36px;
+            cursor: pointer;
+            z-index: 10000;
+            line-height: 1;
+        }
+        .modal-close-btn:hover {
+            color: #b8860b;
+        }
+        .modal-inner {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 50px 45px;
+            color: #F8FAFC;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 201, 116, 0.2);
+            overflow: hidden;
+        }
+        .modal-inner .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.94), rgba(2, 6, 15, 0.98));
+            z-index: 1;
+        }
+        .modal-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .modal-left .dossier-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #b8860b;
+            margin-bottom: 15px;
+        }
+        .modal-left h2 {
+            font-size: 34px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin: 0 0 16px 0;
+        }
+        .modal-left h2 span {
+            color: #b8860b;
+            font-weight: 300;
+        }
+        .modal-left .asset-value {
+            font-size: 30px;
+            font-weight: 900;
+            color: #b8860b;
+            margin-bottom: 28px;
+        }
+        .modal-left ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 14px;
+            color: #E2E8F0;
+            line-height: 1.6;
+        }
+        .modal-left ul li {
+            margin-bottom: 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .modal-left ul li .bullet {
+            color: #b8860b;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .modal-left ul li strong {
+            color: #fff;
+        }
+        .modal-right {
+            background: rgba(10, 25, 47, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 32px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .modal-right h3 {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+            margin: 0 0 20px 0;
+            text-align: left;
+        }
+        .modal-right table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 24px;
+            text-align: left;
+            color: #fff;
+        }
+        .modal-right table thead th {
+            background: transparent;
+            color: #b8860b;
+            font-weight: 800;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 10px 5px;
+            border-bottom: 2px solid rgba(226, 201, 116, 0.3);
+        }
+        .modal-right table tbody td {
+            padding: 12px 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #E2E8F0;
+        }
+        .modal-right table tbody .label-cell {
+            color: #fff;
+            font-weight: 600;
+        }
+        .modal-right table tbody .target-cell {
+            color: #b8860b;
+            font-weight: 800;
+            text-align: right;
+        }
+        .modal-right table tfoot td {
+            padding: 14px 5px;
+            border-top: 1px solid rgba(226, 201, 116, 0.3);
+            color: #fff;
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(226, 201, 116, 0.08);
+        }
+        .modal-right table tfoot .target-total {
+            color: #b8860b;
+            font-weight: 900;
+            font-size: 14px;
+            text-align: right;
+        }
+        .modal-right .btn-modal {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 16px 0;
+            background: linear-gradient(90deg, #b8860b, #9a7209);
+            color: #0A192F;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .modal-right .btn-modal:hover {
+            opacity: 0.85;
+        }
+        @media (max-width: 1024px) {
+            .modal-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .modal-inner {
+                padding: 30px 24px;
+            }
+            .modal-left h2 {
+                font-size: 28px;
+            }
+            .modal-left .asset-value {
+                font-size: 24px;
+            }
+        }
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .proximity-stats {
+                grid-template-columns: 1fr;
+            }
+            .proximity-stats .stat:nth-last-child(2) {
+                border-bottom: 1px solid #e0dad2;
+            }
+            .cta-box {
+                padding: 32px 24px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav a {
+                margin-left: 0;
+                margin-right: 24px;
+            }
+            .logo-block {
+                border-right: none;
+                border-bottom: 1px solid #e8e3dc;
+                padding-bottom: 6px;
+                width: 100%;
+            }
+            .logo-img {
+                max-height: 45px;
+            }
+            .modal-inner {
+                padding: 24px 16px;
+            }
+            .modal-right {
+                padding: 24px 16px;
+            }
+            .modal-left h2 {
+                font-size: 22px;
+            }
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .section {
+                padding: 40px 0;
+            }
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            th,
+            td {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-block">
+                    <img src="3-pc-block-logo.jpg" alt="Blockcoin Real Estate Logo" class="logo-img">
+                </div>
+                <div class="logo-main">KIKO <span>VILLAS</span> BAVARO</div>
+            </div>
+            <div class="nav">
+                <a href="#location" class="lang-en">Location</a><a href="#location" class="lang-es" style="display:none;">Ubicación</a>
+                <a href="#fractional" class="lang-en">Fractional</a><a href="#fractional" class="lang-es" style="display:none;">Fraccionamiento</a>
+                <a href="#tiers" class="lang-en">Tiers</a><a href="#tiers" class="lang-es" style="display:none;">Niveles</a>
+                <a href="#" class="btn" style="padding:8px 24px; font-size:0.85rem;" id="openProformaBtn">
+                    <span class="lang-en">Investor Portal</span><span class="lang-es" style="display:none;">Portal de Inversores</span>
+                </a>
+                <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+                    <span id="langEs" class="active-lang">ES</span><span class="sep">/</span><span id="langEn">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div>
+                    <div class="proximity-badge">📍 Avenida Alemania · El Cortecito</div>
+                    <h1 class="lang-en">Own a Piece of a Million-Dollar Neighborhood.<br /><span class="text-gold">Without the Million-Dollar Price Tag.</span></h1>
+                    <h1 class="lang-es" style="display:none;">Sé Dueño de un Pedazo de un Barrio Millonario.<br /><span class="text-gold">Sin el Precio de un Millón.</span></h1>
+                    <p class="subhead lang-en">
+                        Kiko Villas Bavaro places you directly in the path of Punta Cana's most prestigious resort corridor — surrounded by Hyatt, Dreams, Secrets, and Meliá. Now, you can co-own a deeded vacation home in this prime location for a fraction of the cost.
+                    </p>
+                    <p class="subhead lang-es" style="display:none;">
+                        Kiko Villas Bavaro te coloca directamente en el corredor de resorts más prestigioso de Punta Cana — rodeado de Hyatt, Dreams, Secrets y Meliá. Ahora puedes copropietario de una casa de vacaciones con título en esta ubicación privilegiada por una fracción del costo.
+                    </p>
+                    <a href="#cta" class="btn btn-gold lang-en">Secure Your Fractional Week</a>
+                    <a href="#cta" class="btn btn-gold lang-es" style="display:none;">Asegura Tu Semana Fraccionada</a>
+                    <div class="proximity-stats">
+                        <div class="stat"><span class="label lang-en">Secrets &amp; Dreams Royal Beach (Hyatt)</span><span class="label lang-es" style="display:none;">Secrets &amp; Dreams Royal Beach (Hyatt)</span><span class="value lang-en">Directly in front</span><span class="value lang-es" style="display:none;">Directamente al frente</span></div>
+                        <div class="stat"><span class="label lang-en">Cocotal Golf &amp; Country Club</span><span class="label lang-es" style="display:none;">Cocotal Golf &amp; Country Club</span><span class="value lang-en">Right next door</span><span class="value lang-es" style="display:none;">Justo al lado</span></div>
+                        <div class="stat"><span class="label lang-en">Meliá Caribe Beach &amp; Punta Cana</span><span class="label lang-es" style="display:none;">Meliá Caribe Beach &amp; Punta Cana</span><span class="value lang-en">1 block away</span><span class="value lang-es" style="display:none;">A 1 cuadra</span></div>
+                        <div class="stat"><span class="label lang-en">Downtown Bávaro / El Cortecito</span><span class="label lang-es" style="display:none;">Centro Bávaro / El Cortecito</span><span class="value lang-en">5–7 min walk</span><span class="value lang-es" style="display:none;">5–7 min caminando</span></div>
+                        <div class="stat"><span class="label lang-en">Downtown Punta Cana</span><span class="label lang-es" style="display:none;">Centro Punta Cana</span><span class="value lang-en">7 min Uber / 15 min bus</span><span class="value lang-es" style="display:none;">7 min Uber / 15 min bus</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/6cgAMAUFJEU" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATION -->
+        <section class="section" id="location">
+            <div class="section-label lang-en">Location</div>
+            <div class="section-label lang-es" style="display:none;">Ubicación</div>
+            <h2 class="lang-en">Surrounded by Giants</h2>
+            <h2 class="lang-es" style="display:none;">Rodeado de Gigantes</h2>
+            <p class="lang-en" style="max-width:800px; font-size:1.05rem; color:#4a4a4a;">
+                Hyatt has invested nearly <strong>$40 million</strong> into renovating Secrets Royal Beach. Dreams Royal Beach added a waterpark and 113 new Preferred Club rooms. When Hyatt, Meli&aacute;, and the Inclusive Collection commit capital to a corridor, property values do not merely hold — they appreciate.
+            </p>
+            <p class="lang-es" style="display:none; max-width:800px; font-size:1.05rem; color:#4a4a4a;">
+                Hyatt ha invertido cerca de <strong>$40 millones</strong> en la renovación de Secrets Royal Beach. Dreams Royal Beach agregó un parque acuático y 113 nuevas habitaciones Preferred Club. Cuando Hyatt, Meli&aacute; y la Inclusive Collection invierten capital en un corredor, los valores de propiedad no solo se mantienen — se aprecian.
+            </p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3 class="lang-en">🏌️ Golf Next Door</h3>
+                    <h3 class="lang-es" style="display:none;">🏌️ Golf al Lado</h3>
+                    <p class="lang-en">Cocotal Golf &amp; Country Club is <span class="highlight">right next door to the property line</span>. Designed by Jose "Pepe" Gancedo, the 27-hole championship course winds through lakes and palm trees. Owners can <span class="highlight">walk over</span>. No shuttle. No car.</p>
+                    <p class="lang-es" style="display:none;">Cocotal Golf &amp; Country Club está <span class="highlight">justo al lado del límite de la propiedad</span>. Diseñado por Jose "Pepe" Gancedo, el campo de campeonato de 27 hoyos serpentea entre lagos y palmeras. Los propietarios pueden <span class="highlight">caminar</span>. Sin transporte. Sin auto.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">🚶 5–7 Minute Walk to Everything</h3>
+                    <h3 class="lang-es" style="display:none;">🚶 5–7 Minutos Caminando a Todo</h3>
+                    <p class="lang-en">An effortless, flat walk takes you to El Cortecito village — packed with international restaurants, cafes, supermarkets, boutique shops, and the <span class="highlight">famous white-sand turquoise beaches</span> of Bávaro.</p>
+                    <p class="lang-es" style="display:none;">Una caminata plana y sin esfuerzo te lleva al pueblo El Cortecito — lleno de restaurantes internacionales, cafés, supermercados, tiendas boutique y las <span class="highlight">famosas playas de arena blanca y agua turquesa</span> de Bávaro.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">🚌 Transit Freedom</h3>
+                    <h3 class="lang-es" style="display:none;">🚌 Libertad de Transporte</h3>
+                    <p class="lang-en">Public transportation picks up <span class="highlight">directly in front of the property gates</span>. A cheap, convenient 15-minute bus ride or a quick 7-minute Uber takes you straight to Downtown Punta Cana. <span class="highlight">No car rental needed.</span></p>
+                    <p class="lang-es" style="display:none;">El transporte público pasa <span class="highlight">directamente frente a las puertas de la propiedad</span>. Un viaje económico y conveniente de 15 minutos en bus o un rápido Uber de 7 minutos te llevan directo al Centro de Punta Cana. <span class="highlight">No necesitas alquilar auto.</span></p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">🏖️ The Halo Effect</h3>
+                    <h3 class="lang-es" style="display:none;">🏖️ El Efecto Halo</h3>
+                    <p class="lang-en">Hyatt's $40M renovation guarantees <span class="highlight">property value insulation</span> and infinite overflow rental demand. Dreams Royal Beach alone hosts approximately <span class="highlight">350 weddings per year</span> — those families need overflow accommodation, right on your doorstep.</p>
+                    <p class="lang-es" style="display:none;">La renovación de $40M de Hyatt garantiza <span class="highlight">protección del valor de la propiedad</span> y demanda infinita de alquiler por desbordamiento. Solo Dreams Royal Beach alberga aproximadamente <span class="highlight">350 bodas por año</span> — esas familias necesitan alojamiento adicional, justo en tu puerta.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRACTIONAL -->
+        <section class="section" id="fractional">
+            <div class="section-label lang-en">Fractional Ownership</div>
+            <div class="section-label lang-es" style="display:none;">Propiedad Fraccionada</div>
+            <h2 class="lang-en">The Smarter Model</h2>
+            <h2 class="lang-es" style="display:none;">El Modelo Más Inteligente</h2>
+            <p class="lang-en" style="max-width:800px; font-size:1.05rem; color:#4a4a4a;">
+                Traditional whole-ownership means paying 100% of the costs for a property that sits empty <strong>90% of the year</strong>. Fractional ownership at Kiko Villas Bavaro is different.
+            </p>
+            <p class="lang-es" style="display:none; max-width:800px; font-size:1.05rem; color:#4a4a4a;">
+                La propiedad tradicional significa pagar el 100% de los costos por una propiedad que permanece vacía <strong>el 90% del año</strong>. La propiedad fraccionada en Kiko Villas Bavaro es diferente.
+            </p>
+            <div class="feature-grid" style="margin-top:16px;">
+                <div class="feature-item">
+                    <h3 class="lang-en">📜 Deeded Title</h3>
+                    <h3 class="lang-es" style="display:none;">📜 Título con Escritura</h3>
+                    <p class="lang-en">You are not buying a timeshare certificate. You are buying a <span class="highlight">fractional share of a titled, physical real estate asset</span> valued at <strong>$2.8 million USD</strong>.</p>
+                    <p class="lang-es" style="display:none;">No estás comprando un certificado de tiempo compartido. Estás comprando una <span class="highlight">participación fraccionada de un activo inmobiliario físico con título</span> valorado en <strong>$2.8 millones USD</strong>.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">📅 Guaranteed Usage</h3>
+                    <h3 class="lang-es" style="display:none;">📅 Uso Garantizado</h3>
+                    <p class="lang-en">Based on your tier (Bronze, Silver, or Gold), your weeks are <span class="highlight">reserved and guaranteed</span>, especially in high season (November–March).</p>
+                    <p class="lang-es" style="display:none;">Según tu nivel (Bronze, Silver o Gold), tus semanas están <span class="highlight">reservadas y garantizadas</span>, especialmente en temporada alta (noviembre–marzo).</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">🛠️ Professional Management</h3>
+                    <h3 class="lang-es" style="display:none;">🛠️ Administración Profesional</h3>
+                    <p class="lang-en">Maintenance, cleaning, check-in, and guest services are handled for you. You arrive to a perfect villa. You leave and it stays perfect.</p>
+                    <p class="lang-es" style="display:none;">El mantenimiento, la limpieza, el check-in y los servicios para huéspedes están a tu cargo. Llegas a una villa perfecta. Te vas y permanece perfecta.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">💰 Rental Income Potential</h3>
+                    <h3 class="lang-es" style="display:none;">💰 Potencial de Ingresos por Alquiler</h3>
+                    <p class="lang-en">Unused weeks can be placed into the rental pool, generating <span class="highlight">cash flow to offset your holding costs</span>.</p>
+                    <p class="lang-es" style="display:none;">Las semanas no utilizadas pueden colocarse en el pool de alquiler, generando <span class="highlight">flujo de caja para compensar tus costos de mantenimiento</span>.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">⛓️ Blockchain Registry</h3>
+                    <h3 class="lang-es" style="display:none;">⛓️ Registro en Blockchain</h3>
+                    <p class="lang-en">Your token is recorded on the blockchain through DigiShares — <span class="highlight">transparent, immutable, and fully auditable</span>. The asset is physical. The title is digital.</p>
+                    <p class="lang-es" style="display:none;">Tu token se registra en la blockchain a través de DigiShares — <span class="highlight">transparente, inmutable y completamente auditable</span>. El activo es físico. El título es digital.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 class="lang-en">🎁 Stay &amp; Buy Refund</h3>
+                    <h3 class="lang-es" style="display:none;">🎁 Reembolso de Estadía y Compra</h3>
+                    <p class="lang-en">Your first stay is <span class="highlight">free if you convert to ownership</span>. Net token acquisition cost to you = $0. You were going to spend it anyway.</p>
+                    <p class="lang-es" style="display:none;">Tu primera estadía es <span class="highlight">gratis si conviertes a propiedad</span>. Costo neto de adquisición del token para ti = $0. Ibas a gastarlo de todos modos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIERS -->
+        <section class="section" id="tiers">
+            <div class="section-label lang-en">Investment Tiers</div>
+            <div class="section-label lang-es" style="display:none;">Niveles de Inversión</div>
+            <h2 class="lang-en">Choose Your Level of Access</h2>
+            <h2 class="lang-es" style="display:none;">Elige Tu Nivel de Acceso</h2>
+            <p class="lang-en" style="max-width:700px; color:#4a4a4a;">Simple, transparent pricing. One token = one guaranteed week per year.</p>
+            <p class="lang-es" style="display:none; max-width:700px; color:#4a4a4a;">Precios simples y transparentes. Un token = una semana garantizada por año.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tier</th>
+                            <th>Tokens</th>
+                            <th>Investment</th>
+                            <th>Weeks / Year</th>
+                            <th class="lang-en">High Season Access</th>
+                            <th class="lang-es" style="display:none;">Acceso Temp. Alta</th>
+                            <th>Term</th>
+                            <th>Cost / Week</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="tier-bronze">
+                            <td class="table-tier">Bronze</td>
+                            <td>1</td>
+                            <td>$5,500</td>
+                            <td>1 week</td>
+                            <td class="lang-en">Low season only</td>
+                            <td class="lang-es" style="display:none;">Solo temporada baja</td>
+                            <td>6 years</td>
+                            <td><strong>$917</strong></td>
+                        </tr>
+                        <tr class="tier-silver">
+                            <td class="table-tier">Silver</td>
+                            <td>2</td>
+                            <td>$11,000</td>
+                            <td>2 weeks</td>
+                            <td class="lang-en">1 high + 1 low</td>
+                            <td class="lang-es" style="display:none;">1 alta + 1 baja</td>
+                            <td>8 years</td>
+                            <td><strong>$688</strong></td>
+                        </tr>
+                        <tr class="tier-gold">
+                            <td class="table-tier">Gold</td>
+                            <td>3</td>
+                            <td>$16,500</td>
+                            <td>3 weeks</td>
+                            <td class="lang-en">2 high + 1 low</td>
+                            <td class="lang-es" style="display:none;">2 alta + 1 baja</td>
+                            <td>11 years</td>
+                            <td><strong>$500</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="lang-en" style="margin-top:16px; font-size:0.95rem; color:#6b6b6b;">
+                <strong>High Season:</strong> November – March &nbsp;·&nbsp; <strong>Total 1-Bedroom Weeks:</strong> 450 &nbsp;·&nbsp; <strong>Total 2-Bedroom Weeks:</strong> 100
+            </p>
+            <p class="lang-es" style="display:none; margin-top:16px; font-size:0.95rem; color:#6b6b6b;">
+                <strong>Temporada Alta:</strong> Noviembre – Marzo &nbsp;·&nbsp; <strong>Total Semanas 1 Habitación:</strong> 450 &nbsp;·&nbsp; <strong>Total Semanas 2 Habitaciones:</strong> 100
+            </p>
+        </section>
+
+        <!-- FEATURE vs BENEFIT -->
+        <section class="section">
+            <div class="section-label lang-en">Feature vs. Benefit</div>
+            <div class="section-label lang-es" style="display:none;">Característica vs. Beneficio</div>
+            <h2 class="lang-en">What You Get, and Why It Matters</h2>
+            <h2 class="lang-es" style="display:none;">Lo Que Obtienes, y Por Qué Importa</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:30%;" class="lang-en">Feature</th>
+                            <th style="width:30%;" class="lang-es" style="display:none;">Característica</th>
+                            <th style="width:35%;" class="lang-en">Lifestyle Benefit</th>
+                            <th style="width:35%;" class="lang-es" style="display:none;">Beneficio de Estilo de Vida</th>
+                            <th style="width:35%;" class="lang-en">Investment Benefit</th>
+                            <th style="width:35%;" class="lang-es" style="display:none;">Beneficio de Inversión</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Directly across from Secrets &amp; Dreams Royal Beach (Hyatt)</strong></td>
+                            <td class="lang-en">You walk out your door to the amenities of a Hyatt-branded resort corridor — dining, spa, beach access.</td>
+                            <td class="lang-es" style="display:none;">Sales por tu puerta a las comodidades de un corredor de resorts de marca Hyatt — restaurantes, spa, acceso a la playa.</td>
+                            <td class="lang-en">Hyatt's $40M renovation guarantees property value insulation and infinite overflow rental demand.</td>
+                            <td class="lang-es" style="display:none;">La renovación de $40M de Hyatt garantiza protección del valor de la propiedad y demanda infinita de alquiler por desbordamiento.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cocotal Golf &amp; Country Club next door</strong></td>
+                            <td class="lang-en">Walk to the course. Play 27 holes designed by a Spanish champion. No shuttle. No hassle.</td>
+                            <td class="lang-es" style="display:none;">Caminas al campo. Juegas 27 hoyos diseñados por un campeón español. Sin transporte. Sin complicaciones.</td>
+                            <td class="lang-en">Your property becomes a premium lodging option for golfers and their groups.</td>
+                            <td class="lang-es" style="display:none;">Tu propiedad se convierte en una opción de alojamiento premium para golfistas y sus grupos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Meliá Caribe Beach one block away</strong></td>
+                            <td class="lang-en">You live adjacent to a 5-star resort belt with beach clubs, casinos, and world-class dining.</td>
+                            <td class="lang-es" style="display:none;">Vives adyacente a un cinturón de resorts 5 estrellas con clubes de playa, casinos y restaurantes de clase mundial.</td>
+                            <td class="lang-en">The Meliá complex drives thousands of visitors per month — all potential renters.</td>
+                            <td class="lang-es" style="display:none;">El complejo Meliá atrae miles de visitantes por mes — todos potenciales inquilinos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5–7 minute walk to El Cortecito / Downtown Bávaro</strong></td>
+                            <td class="lang-en">Walk to restaurants, cafes, supermarkets, and the beach. No car needed.</td>
+                            <td class="lang-es" style="display:none;">Caminas a restaurantes, cafés, supermercados y la playa. No necesitas auto.</td>
+                            <td class="lang-en">Your property is in the walkable core — higher desirability, higher nightly rates.</td>
+                            <td class="lang-es" style="display:none;">Tu propiedad está en el núcleo peatonal — mayor deseabilidad, mayores tarifas nocturnas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7-minute Uber / 15-minute bus to Downtown Punta Cana</strong></td>
+                            <td class="lang-en">Nightlife, shopping, and entertainment are minutes away.</td>
+                            <td class="lang-es" style="display:none;">Vida nocturna, compras y entretenimiento a minutos de distancia.</td>
+                            <td class="lang-en">No car rental required — reduces cost barrier for potential renters and buyers.</td>
+                            <td class="lang-es" style="display:none;">No se requiere alquiler de auto — reduce la barrera de costos para potenciales inquilinos y compradores.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deeded fractional ownership on blockchain</strong></td>
+                            <td class="lang-en">You own a piece of a $2.8M physical asset. Your week is guaranteed.</td>
+                            <td class="lang-es" style="display:none;">Eres dueño de una parte de un activo físico de $2.8M. Tu semana está garantizada.</td>
+                            <td class="lang-en">Transparent title, tradeable token, and exit liquidity through DigiShares.</td>
+                            <td class="lang-es" style="display:none;">Título transparente, token negociable y liquidez de salida a través de DigiShares.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section" id="cta">
+            <div class="cta-box">
+                <h2 class="lang-en">Secure Your Week in Paradise</h2>
+                <h2 class="lang-es" style="display:none;">Asegura Tu Semana en el Paraíso</h2>
+                <p class="lang-en">
+                    Bronze, Silver, or Gold — choose your tier and lock in deeded fractional ownership
+                    directly across from Hyatt's Secrets Royal Beach.
+                </p>
+                <p class="lang-es" style="display:none;">
+                    Bronze, Silver o Gold — elige tu nivel y asegura la propiedad fraccionada con escritura
+                    directamente frente a Secrets Royal Beach de Hyatt.
+                </p>
+                <a href="#" class="btn btn-gold" style="background:#b8860b; color:#fff;" id="openProformaBtn2">
+                    <span class="lang-en">View the Investor Portal</span>
+                    <span class="lang-es" style="display:none;">Ver el Portal de Inversores</span>
+                </a>
+                <p class="lang-en" style="margin-top:16px; font-size:0.85rem; color:#999;">
+                    Limited availability. 550 tokens total. 450 one-bedroom weeks · 100 two-bedroom weeks.
+                </p>
+                <p class="lang-es" style="display:none; margin-top:16px; font-size:0.85rem; color:#999;">
+                    Disponibilidad limitada. 550 tokens en total. 450 semanas de 1 habitación · 100 semanas de 2 habitaciones.
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="lang-en">
+                Kiko Villas Bavaro &middot; Avenida Alemania, El Cortecito, Bavaro, Punta Cana, Dominican Republic &middot;
+                Asset Value: $2.8 Million USD
+            </p>
+            <p class="lang-es" style="display:none;">
+                Kiko Villas Bavaro &middot; Avenida Alemania, El Cortecito, Bávaro, Punta Cana, República Dominicana &middot;
+                Valor del Activo: $2.8 Millones USD
+            </p>
+            <p class="lang-en" style="margin-top:4px;">
+                Powered by DigiShares &middot; Blockchain-Registered Deeded Fractional Ownership &middot;
+                October – June High Season
+            </p>
+            <p class="lang-es" style="display:none; margin-top:4px;">
+                Desarrollado por DigiShares &middot; Propiedad Fraccionada con Escritura Registrada en Blockchain &middot;
+                Temporada Alta Octubre – Junio
+            </p>
+            <p class="lang-en" style="margin-top:8px; font-size:0.75rem; color:#999;">
+                This is not an offer to sell securities. All information is for informational purposes only.
+                Terms and conditions apply.
+            </p>
+            <p class="lang-es" style="display:none; margin-top:8px; font-size:0.75rem; color:#999;">
+                Esto no es una oferta para vender valores. Toda la información es solo con fines informativos.
+                Aplican términos y condiciones.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="proformaModal">
+        <div class="modal-wrapper">
+            <button class="modal-close-btn" id="closeProformaBtn">&times;</button>
+            <div class="modal-inner">
+                <div class="overlay"></div>
+                <div class="modal-grid">
+                    <div class="modal-left">
+                        <div class="dossier-label lang-en">Institutional Portfolio Offering</div>
+                        <div class="dossier-label lang-es" style="display:none;">Oferta de Portafolio Institucional</div>
+                        <h2>Kiko Villas Bavaro<br /><span>Fractional Dossier</span></h2>
+                        <div class="asset-value">$2,800,000 USD</div>
+                        <ul>
+                            <li><span class="bullet">■</span> <span class="lang-en"><strong>19 Master-Planned Assets:</strong> Premium residential and commercial spaces unified under a single title.</span><span class="lang-es" style="display:none;"><strong>19 Activos Planificados:</strong> Espacios residenciales y comerciales premium unificados bajo un solo título.</span></li>
+                            <li><span class="bullet">■</span> <span class="lang-en"><strong>Infrastructure Autonomy:</strong> Private water well positioned on its own land title, completely wiping heavy municipal water OpEx from the sheet.</span><span class="lang-es" style="display:none;"><strong>Autonomía de Infraestructura:</strong> Pozo de agua privado en su propio título de tierra, eliminando completamente los altos costos operativos de agua municipal.</span></li>
+                            <li><span class="bullet">■</span> <span class="lang-en"><strong>Prime Luxury Corridor:</strong> Positioned perfectly in El Cortecito, directly capturing overflow from neighbors Hyatt, Dreams, and Secrets Resorts.</span><span class="lang-es" style="display:none;"><strong>Corredor de Lujo Prime:</strong> Posicionado perfectamente en El Cortecito, capturando directamente el desbordamiento de los vecinos Hyatt, Dreams y Secrets Resorts.</span></li>
+                            <li><span class="bullet">■</span> <span class="lang-en"><strong>Fractional Ownership:</strong> Deeded, blockchain-registered tokens starting at $5,500.</span><span class="lang-es" style="display:none;"><strong>Propiedad Fraccionada:</strong> Tokens con escritura registrados en blockchain desde $5,500.</span></li>
+                        </ul>
+                    </div>
+                    <div class="modal-right">
+                        <h3 class="lang-en">Financial Parity &amp; Yield Analysis</h3>
+                        <h3 class="lang-es" style="display:none;">Paridad Financiera y Análisis de Rendimiento</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Unit Inventory</th>
+                                    <th>Current Base</th>
+                                    <th>Target Proforma</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="label-cell">11x Residential Apartments</td>
+                                    <td class="current-cell">$5,250/mo</td>
+                                    <td class="target-cell">$7,450/mo</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-cell">5x Luxury Rooms (Nightly Track)</td>
+                                    <td class="current-cell">$7,350/mo</td>
+                                    <td class="target-cell">$8,400/mo</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-cell">2x Commercial Units (Salon/Diner)</td>
+                                    <td class="current-cell">$2,100/mo</td>
+                                    <td class="target-cell">$2,800/mo</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td>Annualized Realized Yield</td>
+                                    <td>$194,400</td>
+                                    <td class="target-total">$247,800</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <a href="#" class="btn-modal lang-en">Open Interactive Live Proforma</a>
+                        <a href="#" class="btn-modal lang-es" style="display:none;">Abrir Proforma Interactivo en Vivo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'es' : 'en';
+            const enElements = document.querySelectorAll('.lang-en');
+            const esElements = document.querySelectorAll('.lang-es');
+            const langEs = document.getElementById('langEs');
+            const langEn = document.getElementById('langEn');
+
+            if (currentLang === 'es') {
+                enElements.forEach(el => el.style.display = 'none');
+                esElements.forEach(el => {
+                    if (el.tagName === 'TH' || el.tagName === 'TD') {
+                        el.style.display = 'table-cell';
+                    } else if (el.tagName === 'TR') {
+                        el.style.display = 'table-row';
+                    } else {
+                        el.style.display = '';
+                    }
+                });
+                langEs.classList.add('active-lang');
+                langEn.classList.remove('active-lang');
+            } else {
+                esElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => {
+                    if (el.tagName === 'TH' || el.tagName === 'TD') {
+                        el.style.display = 'table-cell';
+                    } else if (el.tagName === 'TR') {
+                        el.style.display = 'table-row';
+                    } else {
+                        el.style.display = '';
+                    }
+                });
+                langEn.classList.add('active-lang');
+                langEs.classList.remove('active-lang');
+            }
+        }
+
+        const modal = document.getElementById('proformaModal');
+        const openBtn1 = document.getElementById('openProformaBtn');
+        const openBtn2 = document.getElementById('openProformaBtn2');
+        const closeBtn = document.getElementById('closeProformaBtn');
+
+        function openModal(e) {
+            e.preventDefault();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        openBtn1.addEventListener('click', openModal);
+        openBtn2.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
