@@ -354,6 +354,25 @@
         .modal-close-btn:hover {
             color: #b8860b;
         }
+        .modal-back-btn {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 10000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .modal-back-btn:hover {
+            color: #b8860b;
+        }
         .modal-inner {
             position: relative;
             background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
@@ -942,6 +961,7 @@
     <!-- MODAL -->
     <div class="modal-overlay" id="proformaModal">
         <div class="modal-wrapper">
+            <button class="modal-back-btn" id="backToSiteBtn">← Back to Site</button>
             <button class="modal-close-btn" id="closeProformaBtn">&times;</button>
             <div class="modal-inner">
                 <div class="overlay"></div>
@@ -1045,6 +1065,7 @@
         const openBtn1 = document.getElementById('openProformaBtn');
         const openBtn2 = document.getElementById('openProformaBtn2');
         const closeBtn = document.getElementById('closeProformaBtn');
+        const backBtn = document.getElementById('backToSiteBtn');
 
         function openModal(e) {
             e.preventDefault();
@@ -1060,6 +1081,13 @@
         openBtn1.addEventListener('click', openModal);
         openBtn2.addEventListener('click', openModal);
         closeBtn.addEventListener('click', closeModal);
+        backBtn.addEventListener('click', closeModal);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
 
         modal.addEventListener('click', function(e) {
             if (e.target === modal) {
